@@ -887,7 +887,7 @@ WELCOME_SAFETY = (
     "Log your own readings only, never someone else's.",
     "Telegram keeps everything you send here. Nobody watches these readings, so a worrying "
     "result won't bring help. If you feel unwell or a reading worries you, call your doctor, "
-    "or your local emergency number in an emergency.",
+    "or 000 in an emergency.",
 )
 WELCOME_SAFETY_HTML = f"<b>{html.escape(WELCOME_SAFETY[0], quote=False)}</b> {html.escape(WELCOME_SAFETY[1], quote=False)}"
 
