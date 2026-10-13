@@ -6,6 +6,7 @@ Research-use only. No pathogen design, reverse-genetics, synthesis, or wet-lab f
 from __future__ import annotations
 
 import asyncio
+import html
 import uuid
 import logging
 from io import BytesIO
@@ -15,6 +16,7 @@ from typing import Any
 from telegram import Update
 from telegram.ext import (
     Application,
+    ApplicationHandlerStop,
     CommandHandler,
     ContextTypes,
     MessageHandler,
@@ -42,6 +44,7 @@ from . import patient_files as patient_files_mod
 from . import measure as measure_mod
 from . import annotate as annotate_mod
 from . import annotate_parts as annotate_parts_mod
+from . import flowsheet_guard
 from . import board_md as board_md_mod
 from . import app_html as app_html_mod
 from . import app_deploy as app_deploy_mod
@@ -880,9 +883,28 @@ async def cmd_trials(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     # No history emit: sorter has no KIND_TRIALS; board likewise skips emit. Never Discord.
 
 
+WELCOME_SAFETY = (
+    "Log your own readings only, never someone else's.",
+    "Telegram keeps everything you send here. Nobody watches these readings, so a worrying "
+    "result won't bring help. If you feel unwell or a reading worries you, call your doctor, "
+    "or 000 in an emergency.",
+)
+WELCOME_SAFETY_HTML = f"<b>{html.escape(WELCOME_SAFETY[0], quote=False)}</b> {html.escape(WELCOME_SAFETY[1], quote=False)}"
+
+
+async def flowsheet_guard_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """group=-1: refuse flowsheet pastes, documents and photos (except /annotate intake)."""
+    message = update.effective_message
+    if not flowsheet_guard.should_refuse(message, context.user_data):
+        return
+    await message.reply_text(flowsheet_guard.INCIDENT_MESSAGE)
+    raise ApplicationHandlerStop
+
+
 async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     if not await _authorized(update, context):
         return
+    await update.effective_message.reply_html(WELCOME_SAFETY_HTML)
     await update.effective_message.reply_text(
         "This is a research bot for Biohub, Boltz, and BindCraft models. Send /help for the list "
         "of commands. It predicts protein structure and binding, proposes in-silico small-molecule "
@@ -2591,6 +2613,10 @@ def main() -> None:
     application.add_handler(CommandHandler("board", cmd_board))
     application.add_handler(CommandHandler("trials", cmd_trials))
     application.add_handler(CommandHandler("scribe", cmd_scribe))
+    application.add_handler(
+        MessageHandler(filters.TEXT | filters.Document.ALL | filters.PHOTO, flowsheet_guard_handler),
+        group=-1,
+    )
     application.add_handler(MessageHandler(filters.Document.ALL, on_annotate_document))
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, on_text))
 

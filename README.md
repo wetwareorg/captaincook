@@ -215,4 +215,8 @@ Other `FEATURE-*`, `TEMPLATE-*`, and `COPY-*` files cover design, literature, on
 
 ## Safety
 
+**Log your own readings only, never someone else's.** Telegram keeps everything you send here. Nobody watches these readings, so a worrying result won't bring help. If you feel unwell or a reading worries you, call your doctor, or 000 in an emergency.
+
+Flowsheets sent as a paste (3+ tabular rows with digits), any document, or any photo are refused with a privacy-incident message, except `/annotate` uploads.
+
 Sequences use a validated alphabet and a default protein length cap of 800 residues. DNA and RNA requests are gated with `PASS` / `REVIEW` / `BLOCK` before compute; refuse copy never includes scores or internals that teach bypass. Optional user allowlisting is supported. API failures return a short user-facing error without stack traces in chat. Help text and handlers refuse pathogen design, reverse genetics, synthesis planning, wet-lab protocols, and diagnosis or dosing from biometrics or patient files. `/scribe` organises only what the source states and does not invent decisions. `/design binder` does not invent binders when BindCraft/Modal is unavailable. `/annotate` and `/annotate parts` do not invent CNVs or genetic parts when `commec`/Bakta or their databases are unavailable; refuse copy distinguishes missing configuration from transient tool failure.
