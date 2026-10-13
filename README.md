@@ -61,7 +61,7 @@ Dummy sequence for documentation only: `MKTIIALSYIFCLVFA`.
 | `/note clear` | Clears patient files; biometric secrets unchanged. |
 | `/scribe` | Arms the next message as meeting notes or a transcript (unlinked). |
 | `/scribe <text>` | Organises short text into meeting minutes immediately. |
-| `/measure` | Paste patient observations onto the current card (HR, BP, weight_kg=…, optional secret). `/measure list` shows keys; secret values are never shown. Research use only; not a diagnosis. |
+| `/measure` | Log your own observations onto the current card (HR, BP, weight_kg=…, optional secret). `/measure list` shows keys; secret values are never shown. Research use only; not a diagnosis. |
 | `/measure list` | List keys and counts. Secret measures appear only as a count. |
 | `/measure clear [key\|all]` | Clear one key series or all measurements on this card. |
 | `/annotate` | One-shot coords, paste sequence, or upload FASTA/FASTQ/VCF/BED (GRCh38 default; refuse BAM/CRAM). Research use only; not a diagnosis. Three intakes → ClassifyCNV Chromosomal (coords/BED/VCF-SV) or secure card SEQUENCE (FASTA/FASTQ / paste; length+hash in chat). Discord dark; `commec` fail-closed (distinct `COMMEC_BIN` refuse). |
