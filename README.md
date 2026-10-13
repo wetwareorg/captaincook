@@ -215,7 +215,7 @@ Other `FEATURE-*`, `TEMPLATE-*`, and `COPY-*` files cover design, literature, on
 
 ## Safety
 
-**Log your own readings only, never someone else's.** Telegram keeps everything you send here. Nobody watches these readings, so a worrying result won't bring help. If you feel unwell or a reading worries you, call your doctor, or 000 in an emergency.
+**Log your own readings only, never someone else's.** Telegram keeps everything you send here. Nobody watches these readings, so a worrying result won't bring help. If you feel unwell or a reading worries you, call your doctor, or your local emergency number in an emergency.
 
 Flowsheets sent as a paste (3+ tabular rows with digits), any document, or any photo are refused with a privacy-incident message, except `/annotate` uploads.
 

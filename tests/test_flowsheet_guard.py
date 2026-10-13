@@ -74,7 +74,7 @@ class TestWelcome(unittest.TestCase):
             bot.WELCOME_SAFETY_HTML,
             "<b>Log your own readings only, never someone else's.</b> Telegram keeps everything "
             "you send here. Nobody watches these readings, so a worrying result won't bring help. "
-            "If you feel unwell or a reading worries you, call your doctor, or 000 in an emergency.",
+            "If you feel unwell or a reading worries you, call your doctor, or your local emergency number in an emergency.",
         )
 
 
