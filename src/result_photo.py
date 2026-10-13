@@ -112,7 +112,7 @@ if __name__ == "__main__":
 
     dummy = Path("/workspace/boltz-smoke/design-dummy-n10.json")
     data = json.loads(dummy.read_text(encoding="utf-8"))
-    out = Path("/workspace/telegram-biomodel-bot/docs/photo-design-smoke.png")
+    out = Path(tempfile.gettempdir()) / "photo-design-smoke.png"
     path = render_design_png(
         data["top"],
         {

@@ -18,10 +18,8 @@ from src.photo import IMAGE_RENDER_FAILED, _usable_png, send_structure_photo
 from src.structure_photo import _render_backbone, render_cif_to_png
 
 
-CIF_SMOKE = Path(
-    "/workspace/telegram-biomodel-bot/boltz-experiments/"
-    "session_8820957555/run_20260919T001457Z/boltz.cif"
-)
+# Synthetic helix of 30 CA atoms; no real session data.
+CIF_SMOKE = Path(__file__).parent / "fixtures" / "session_SYNTH-1_smoke.cif"
 
 
 def _ctx(args: list[str] | None = None, user_data: dict | None = None):
