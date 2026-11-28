@@ -7,7 +7,7 @@ from typing import Any
 
 from . import annotate as annotate_mod
 
-# Reuses figures' TRIPWIRE (wetware-hq/figures clean.py); no deletion claim.
+# Reuses figures' TRIPWIRE (wetwareorg/figures clean.py); no deletion claim.
 INCIDENT_MESSAGE = (
     "Refused: this looks like real patient data. It has already been copied into this chat, "
     "so treat it as a privacy incident. Don't paste it again or anywhere else. Report it to your "
