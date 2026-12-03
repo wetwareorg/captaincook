@@ -1,3 +1,7 @@
+> **DEPRECATED & ARCHIVED.** This repository is deprecated as part of the wetware stack convergence onto the 7-repo **Reactor Networking Protocol** (`P == NP`, HOTL): [`catalog`](https://github.com/wetwareorg/catalog) · [`web`](https://github.com/wetwareorg/web) · [`helix`](https://github.com/wetwareorg/helix) · [`janeway`](https://github.com/wetwareorg/janeway) · [`popper`](https://github.com/wetwareorg/popper) · [`procedure`](https://github.com/wetwareorg/procedure) · [`research`](https://github.com/wetwareorg/research).
+>
+> Archived standalone agent repo; core stack lives in [`wetwareorg/helix`](https://github.com/wetwareorg/helix) and [`wetwareorg/research`](https://github.com/wetwareorg/research).
+
 # Captain Cook
 
 <img src="docs/cook.jpg" width="280" alt="Captain Cook">
